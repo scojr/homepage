@@ -1,0 +1,103 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-color: lightsteelblue;
+  --background-color: white;
+}
+
+html {
+  font-size: 20px;
+  font-family: system-ui, sans-serif;
+  font-weight: normal;
+}
+
+ol[role="list"],
+ul[role="list"] {
+  list-style: none;
+  padding-inline: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+body {
+  line-height: 1.5;
+  background-color: var(--background-color);
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: space-between;
+}
+
+header,
+footer {
+  background-color: var(--primary-color);
+}
+
+header,
+footer,
+main {
+  padding: 3rem 12rem;
+
+}
+
+header {
+  picture {
+    clip-path: circle();
+  }
+
+  .about-me {
+    background-color: white;
+  }
+}
+
+.card-container {
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.card {
+  flex-direction: column;
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .preview {
+    min-height: 200px;
+    max-width: 200px;
+    background-color: beige;
+  }
+}
+
+main {}
+
+footer {
+  .contact-me {}
+}
+
+.flex {
+  display: flex;
+}
