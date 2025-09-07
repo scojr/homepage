@@ -64,7 +64,6 @@ header {
 
 header {
   position: relative;
-  z-index: 1;
 
   .header-content {
     justify-content: center;
@@ -75,12 +74,9 @@ header {
   }
 
   img {
+    z-index: 1;
     max-width: 400px;
     aspect-ratio: 1 / 1;
-  }
-
-  .img-parent {
-    filter: drop-shadow(0px 12px 17px rgba(0, 0, 0, 0.35));
   }
 
   .about-me {
@@ -204,4 +200,88 @@ h1 {
 
 h2 {
   font-size: 1.5rem;
+}
+
+/* tablet layout shift */
+@media (max-width: 950px) and (min-width: 801px) {
+
+  header {
+    position: relative;
+
+    .header-content {
+      padding: 2rem;
+    }
+
+    img {
+      max-width: 300px;
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      float: left;
+    }
+
+    .about-me::before {
+      float: left;
+      shape-margin: 1rem;
+      width: calc(240px + 0.5rem);
+      height: calc(180px);
+      content: '';
+    }
+
+    .about-me {
+      display: flow-root;
+      border-radius: 1rem;
+      margin: 2rem;
+      padding: 1rem;
+
+      h1 {
+        text-align: center;
+        margin-top: 0.3rem;
+      }
+
+      p {
+        margin: 0.5rem;
+        margin-top: 0;
+      }
+    }
+  }
+
+  main,
+  footer {
+    padding: 1rem 4rem;
+  }
+}
+
+/* phone layout shift */
+@media (max-width: 800px) {
+  h1 {
+    text-align: center;
+  }
+
+  header {
+    padding: 1rem 0;
+
+    .header-content {
+      padding: 0;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .about-me {
+      border-radius: 1rem;
+      margin: 1rem;
+      padding: 1rem;
+    }
+  }
+
+  footer {
+    padding: 0rem;
+    padding-top: 2rem;
+    flex-direction: column;
+    align-items: center;
+
+    .contact-me {
+      max-width: unset;
+    }
+  }
 }
