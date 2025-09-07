@@ -75,10 +75,8 @@ header {
   }
 
   img {
-    clip-path: circle();
     max-width: 400px;
     aspect-ratio: 1 / 1;
-    object-fit: cover;
   }
 
   .img-parent {
@@ -87,6 +85,7 @@ header {
 
   .about-me {
     flex-direction: column;
+    border-radius: 2rem;
     justify-content: center;
     min-height: 300px;
     background-color: white;
@@ -106,14 +105,21 @@ header {
     left: 0px;
     top: 0px;
     transform: skew(0deg, -12deg) translateY(-50%);
-    width: 100vw;
-    height: 50vh;
+    width: 100%;
+    height: 60vh;
     background-color: var(--primary-color);
     background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.35));
   }
 }
 
+img {
+  border-radius: 2rem;
+  object-fit: cover;
+}
+
 main {
+  z-index: 1;
+
   h1 {
     color: white;
     padding-bottom: 0.5rem;
@@ -131,12 +137,15 @@ main {
   width: fit-content;
   justify-self: center;
 
+
   .preview {
+    border-radius: 1rem 1rem 0 0;
     aspect-ratio: 1 / 1;
     background-color: beige;
   }
 
   .card-text {
+    border-radius: 0 0 1rem 1rem;
     padding: 1rem;
     padding-top: 0.5rem;
     background-color: white;
@@ -152,9 +161,20 @@ main {
 footer {
   background-color: var(--primary-color);
   background-image: linear-gradient(rgba(0, 0, 0, 0.35), transparent 50%);
+  justify-content: space-between;
 
   .contact-me {
     color: white;
+    max-width: 50%;
+    text-wrap: balance;
+
+    >* {
+      margin-bottom: 2rem;
+    }
+
+    .phone {
+      margin-bottom: 1rem;
+    }
   }
 }
 
