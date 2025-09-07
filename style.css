@@ -230,8 +230,6 @@ h2 {
     padding: 0 0rem;
   }
 
-
-
   .card-container {
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
@@ -290,6 +288,18 @@ h2 {
 
 /* phone layout shift */
 @media (max-width: 800px) {
+
+  .main-content h1,
+  .card-container,
+  .footer-content,
+  .header-content {
+    padding: 0 1rem;
+  }
+
+  .main-content {
+    padding: 1rem 0 4rem;
+  }
+
   h1 {
     text-align: center;
   }
@@ -305,16 +315,34 @@ h2 {
 
     .about-me {
       border-radius: 1rem;
-      margin: 1rem;
+      margin: 0;
       padding: 1rem;
+      padding-top: 4rem;
+      background: none;
+      color: white;
     }
+  }
+
+  .about-me.shadow {
+    box-shadow: none;
   }
 
   footer {
     padding: 0rem;
     padding-top: 2rem;
-    flex-direction: column;
-    align-items: center;
+    overflow-x: hidden;
+
+    img {
+      border-radius: 0;
+      max-width: 100vw;
+      width: 100vw;
+    }
+
+    .footer-content {
+      position: relative;
+      flex-direction: column;
+      align-items: center;
+    }
 
     .contact-me {
       max-width: unset;
