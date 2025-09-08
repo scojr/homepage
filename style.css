@@ -7,8 +7,8 @@
 }
 
 :root {
-  --primary-color: rgb(129, 65, 65);
-  --background-color: rgb(61, 59, 59);
+  --primary-color: #883e1b;
+  --background-color: #3d3b3b;
 }
 
 html {
@@ -69,7 +69,7 @@ header {
   img {
     z-index: 1;
     max-width: 400px;
-    aspect-ratio: 1 / 1;
+    clip-path: circle();
   }
 
   .about-me {
@@ -99,6 +99,47 @@ header {
     background-color: var(--primary-color);
     background-image: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.35));
   }
+}
+
+.img-container {
+  z-index: 1;
+  position: relative;
+
+  .attribution {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    transform: translate(70%, -2.5em);
+    font-size: 0.6rem;
+    color: white;
+    opacity: 40%;
+    white-space: nowrap;
+  }
+
+  .attribution::after {
+    display: inline-block;
+    position: relative;
+    mask-image: url('./media/external-link.png');
+    mask-size: cover;
+    background-color: white;
+    content: '';
+    width: 1em;
+    height: 1em;
+    vertical-align: text-top;
+    margin-left: .25em;
+  }
+
+  .attribution:hover {
+    opacity: 100%;
+  }
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.img-container.shadow {
+  filter: drop-shadow(0 0 16px black);
 }
 
 .header-content,
@@ -221,7 +262,7 @@ h2 {
 }
 
 /* tablet layout shift */
-@media (max-width: 950px) and (min-width: 801px) {
+@media (max-width: 1000px) and (min-width: 801px) {
 
   .main-content h1,
   .card-container,
@@ -244,14 +285,27 @@ h2 {
     .header-content {
       padding: 2rem;
       padding-bottom: 0;
+
+      img {
+        clip-path: unset;
+      }
     }
 
     img {
       max-width: 300px;
+    }
+
+    .img-container {
       position: absolute;
       top: 2rem;
       left: 2rem;
       float: left;
+
+      .attribution {
+        left: 50%;
+        width: max-content;
+        transform: translate(calc(-50% + 1em), 0%);
+      }
     }
 
     .about-me::before {
@@ -310,21 +364,34 @@ h2 {
   }
 
   header {
-    padding: 1rem 0 0 0;
+    padding: 1.5rem 0 0;
 
     .header-content {
-      padding: 0;
+      padding: 0.5rem 0 0;
+      margin-bottom: -1rem;
       flex-direction: column;
       align-items: center;
+
+      img {
+        clip-path: unset;
+      }
     }
 
     .about-me {
       border-radius: 1rem;
-      margin: 0;
+      margin: -0.5rem 0;
       padding: 1rem 1rem 0;
       background: none;
       color: white;
       text-align: center;
+    }
+  }
+
+  .img-container {
+    .attribution {
+      left: 50%;
+      width: max-content;
+      transform: translate(calc(-50% + 1em), 1rem);
     }
   }
 
