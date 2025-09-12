@@ -76,6 +76,7 @@ header {
     max-width: 400px;
     min-height: 400px;
     clip-path: circle();
+    cursor: pointer;
   }
 
   .about-me {
@@ -107,12 +108,8 @@ header {
   }
 }
 
-header .img-container:hover {
-  cursor: pointer;
-
-  img {
-    animation: jello 0.9s both;
-  }
+img.bounce {
+  animation: jello 0.9s both;
 }
 
 .img-container {
